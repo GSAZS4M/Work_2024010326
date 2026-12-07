@@ -1,5 +1,7 @@
 # Week 1 实验报告
 
+GitHub仓库地址:https://github.com/GSAZS4M/Work_2024010326.git
+
 ---
 
 ## 一、实验任务
@@ -23,7 +25,7 @@
 1. 在浏览器中访问 `https://mirrors.tuna.tsinghua.edu.cn/ubuntu-releases/20.04/`。
 2. 在文件列表中找到桌面版镜像 `ubuntu-20.04.6-desktop-amd64.iso`。
 
-![下载 Ubuntu 20.04.6 镜像](img/01-tuna-ubuntu-mirror.png)
+![下载 Ubuntu 20.04.6 镜像](../imgs/01-tuna-ubuntu-mirror.png)
 
 *图 1：在清华大学开源软件镜像站下载 Ubuntu 20.04.6 桌面版镜像*
 
@@ -34,7 +36,7 @@
 3. 分配虚拟硬件资源：内存 **6 GB**、处理器 **2 个**、虚拟硬盘 **60 GB**（SCSI，拆分为单个文件）。
 4. 打开**虚拟机设置 → Hardware**，选中 `CD/DVD 2 (SATA)`，勾选右上方 **Connect at power on**，并选择 **Use ISO image file**，路径指向刚下载的 `ubuntu-20.04.6-desktop-amd64.iso`，使虚拟机开机时自动从镜像引导。
 
-![VMware 虚拟机设置](img/02-vmware-vm-settings.png)
+![VMware 虚拟机设置](../imgs/02-vmware-vm-settings.png)
 
 *图 2：VMware 虚拟机设置界面，将 CD/DVD 挂载到 Ubuntu 镜像并设置开机连接*
 
@@ -45,7 +47,7 @@
 3. 在**创建用户**步骤中设置用户名、计算机名与登录密码，时区按实际所在地选择。
 4. 首次登录后进入 **Welcome to Ubuntu** 引导页，完成初始配置。
 
-![Ubuntu 首次启动欢迎界面](img/03-ubuntu-first-boot.png)
+![Ubuntu 首次启动欢迎界面](../imgs/03-ubuntu-first-boot.png)
 
 *图 3：Ubuntu 20.04 首次启动的 Welcome 引导页，关闭定位服务*
 
@@ -57,7 +59,7 @@
 1. 在左侧 Dock 栏点击 **Ubuntu Software** 打开应用商店。
 2. 搜索**Visual Studio Code**，点击 **Install** 安装。
 
-![在 Ubuntu Software 中安装 VS Code](img/04-ubuntu-software-vscode.png)
+![在 Ubuntu Software 中安装 VS Code](../imgs/04-ubuntu-software-vscode.png)
 
 *图 4：在 Ubuntu Software 中搜索并安装 Visual Studio Code*
 
@@ -80,7 +82,7 @@ code
 
 安装中文语言包后，编辑器右下角会弹出提示 *"Would you like to change Visual Studio Code's display language to Chinese Simplified and restart?"*，点击 **Change Language and Restart** 重启，界面即切换为简体中文。
 
-![VS Code 扩展与编译器安装提示](img/05-vscode-extensions-gcc.png)
+![VS Code 扩展与编译器安装提示](../imgs/05-vscode-extensions-gcc.png)
 
 *图 5：已安装 C/C++ 与简体中文扩展，并弹出安装 GCC 编译器的提示*
 
@@ -94,7 +96,7 @@ sudo apt install build-essential gdb   # 2. 安装 GCC/G++/make 与 GDB 调试�
 gcc --version                          # 3. 验证编译器是否安装成功
 ```
 
-![VS Code 官方 C++ 编译器安装说明](img/06-vscode-cpp-doc.png)
+![VS Code 官方 C++ 编译器安装说明](../imgs/06-vscode-cpp-doc.png)
 
 *图 6：VS Code 官方文档中在 Linux 上安装 C++ 编译器的三个步骤*
 
@@ -106,7 +108,7 @@ sudo sh -c 'apt update ; apt install -y build-essential'
 
 安装过程中，终端会输出依赖解析与下载进度
 
-![终端安装 build-essential](img/07-terminal-build-essential.png)
+![终端安装 build-essential](../imgs/07-terminal-build-essential.png)
 
 *图 7：终端中通过 apt 安装 build-essential 工具链*
 
@@ -133,7 +135,7 @@ sudo apt install gcc g++
 
 终端提示 gcc、g++ 的 `4:9.3.0-1ubuntu2` 版本均已是最新、无需新装（图 8），说明编译器本身并不缺少，问题出在后面的配置上。
 
-![安装并确认 gcc 与 g++](img/08-install-gcc-g++.png)
+![安装并确认 gcc 与 g++](../imgs/08-install-gcc-g++.png)
 
 *图 8：执行 sudo apt install gcc g++，提示两者的 9.3.0 版本均已是最新*
 
@@ -152,13 +154,13 @@ g++ hello.cpp -o hello    # 编译 C++ 程序
 - **方法一：先删配置再编译。** 在编译 C++ 之前，删除 `.vscode` 目录下由 gcc 生成的 `tasks.json` 与 `launch.json`（或直接删除整个 `.vscode` 目录），让 VS Code 按当前语言重新生成配置；反过来从 C++ 切回 C 时同样处理。
 - **方法二：安装一键编译插件。** 安装扩展 **C/C++ Compile Run**（danielpinto8zz6），打开 `.c` 或 `.cpp` 文件后按 `F6` 即可直接编译并运行，按 `F7` 可在运行前自定义参数、按 `F5` 调试，既不用手工维护 json，也不用在两个源文件之间来回删除配置。
 
-![C/C++ Compile Run 扩展](img/09-plugin-compile-run.png)
+![C/C++ Compile Run 扩展](../imgs/09-plugin-compile-run.png)
 
 *图 9：C/C++ Compile Run 扩展，支持 F6 一键编译运行、F5 调试*
 
 **④ 运行结果。** 在 `~/Desktop/test/output` 目录下执行 `./hello`，终端正确输出 `Hello World!`（图 10）；至此 `hello.c` 与 `hello.cpp` 均可正常编译运行，编译环境配置完成。
 
-![运行 hello 程序](img/10-run-hello.png)
+![运行 hello 程序](../imgs/10-run-hello.png)
 
 *图 10：在 ~/Desktop/test/output 下执行 ./hello，输出 Hello World!*
 
