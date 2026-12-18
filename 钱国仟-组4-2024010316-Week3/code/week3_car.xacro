@@ -1,0 +1,84 @@
+<?xml version="1.0"?>
+<robot name="week3_car" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:property name="WHEEL_RADIUS" value="0.06"/>
+  <xacro:property name="WHEEL_WIDTH"  value="0.03"/>
+  <xacro:property name="WHEEL_X" value="0.13"/>
+  <xacro:property name="WHEEL_Y" value="0.165"/>
+
+  <material name="car_blue"><color rgba="0.2 0.35 0.8 1.0"/></material>
+  <material name="car_black"><color rgba="0.1 0.1 0.1 1.0"/></material>
+
+  <link name="base_footprint"/>
+
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0.06" rpy="0 0 0"/>
+  </joint>
+
+  <link name="base_link">
+    <visual>
+      <geometry><box size="0.40 0.30 0.10"/></geometry>
+      <material name="car_blue"/>
+    </visual>
+    <collision>
+      <geometry><box size="0.40 0.30 0.10"/></geometry>
+    </collision>
+    <inertial>
+      <mass value="5.0"/>
+      <inertia ixx="0.05" ixy="0" ixz="0" iyy="0.07" iyz="0" izz="0.11"/>
+    </inertial>
+  </link>
+
+  <xacro:macro name="wheel" params="name x y">
+    <link name="${name}_link">
+      <visual>
+        <origin rpy="1.5708 0 0" xyz="0 0 0"/>
+        <geometry><cylinder radius="${WHEEL_RADIUS}" length="${WHEEL_WIDTH}"/></geometry>
+        <material name="car_black"/>
+      </visual>
+      <collision>
+        <origin rpy="1.5708 0 0" xyz="0 0 0"/>
+        <geometry><cylinder radius="${WHEEL_RADIUS}" length="${WHEEL_WIDTH}"/></geometry>
+      </collision>
+      <inertial>
+        <mass value="0.5"/>
+        <inertia ixx="0.0005" ixy="0" ixz="0" iyy="0.0009" iyz="0" izz="0.0005"/>
+      </inertial>
+    </link>
+    <joint name="${name}_joint" type="continuous">
+      <parent link="base_link"/>
+      <child link="${name}_link"/>
+      <origin xyz="${x} ${y} 0" rpy="0 0 0"/>
+      <axis xyz="0 1 0"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:wheel name="front_left"  x="${WHEEL_X}"  y="${WHEEL_Y}"/>
+  <xacro:wheel name="front_right" x="${WHEEL_X}"  y="-${WHEEL_Y}"/>
+  <xacro:wheel name="rear_left"   x="-${WHEEL_X}" y="${WHEEL_Y}"/>
+  <xacro:wheel name="rear_right"  x="-${WHEEL_X}" y="-${WHEEL_Y}"/>
+
+  <gazebo>
+    <plugin name="skid_steer_drive" filename="libgazebo_ros_skid_steer_drive.so">
+      <updateRate>50.0</updateRate>
+      <robotNamespace>/</robotNamespace>
+      <leftFrontJoint>front_left_joint</leftFrontJoint>
+      <leftRearJoint>rear_left_joint</leftRearJoint>
+      <rightFrontJoint>front_right_joint</rightFrontJoint>
+      <rightRearJoint>rear_right_joint</rightRearJoint>
+      <wheelSeparation>0.33</wheelSeparation>
+      <wheelDiameter>0.12</wheelDiameter>
+      <torque>20</torque>
+      <commandTopic>cmd_vel</commandTopic>
+      <odometryTopic>odom</odometryTopic>
+      <odometryFrame>odom</odometryFrame>
+      <robotBaseFrame>base_footprint</robotBaseFrame>
+      <publishWheelTF>true</publishWheelTF>
+      <publishOdomTF>true</publishOdomTF>
+      <publishWheelJointState>true</publishWheelJointState>
+      <legacyMode>true</legacyMode>
+    </plugin>
+  </gazebo>
+</robot>

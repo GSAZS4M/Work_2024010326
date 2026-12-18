@@ -1,0 +1,10 @@
+<launch>
+  <node pkg="tf2_ros" type="static_transform_publisher" name="base_to_laser"
+        args="0.15 0 0.20 0 0 0 base_link laser" />
+  <node pkg="tf2_ros" type="static_transform_publisher" name="base_to_imu"
+        args="0 0 0.08 0 0 0 base_link imu_link" />
+  <node pkg="tf2_ros" type="static_transform_publisher" name="base_to_camera"
+        args="0.20 0 0.30 0 0 0 base_link camera_link" />
+  <node pkg="tf2_ros" type="static_transform_publisher" name="camera_optical"
+        args="0 0 0 -1.5708 0 -1.5708 camera_link camera_optical_frame" />
+</launch>

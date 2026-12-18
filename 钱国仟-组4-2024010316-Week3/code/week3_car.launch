@@ -1,0 +1,16 @@
+<launch>
+  <arg name="world" default="$(find beginner_tutorials)/worlds/week3.world"/>
+  <arg name="model" default="$(find beginner_tutorials)/urdf/week3_car.xacro"/>
+
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(arg world)"/>
+    <arg name="use_sim_time" value="true"/>
+    <arg name="paused" value="false"/>
+    <arg name="gui" value="true"/>
+  </include>
+
+  <param name="robot_description" command="$(find xacro)/xacro $(arg model)"/>
+  <node pkg="gazebo_ros" type="spawn_model" name="spawn_car" output="screen"
+        args="-urdf -model week3_car -x 0 -y 0 -z 0.05 -param robot_description"/>
+  <node pkg="robot_state_publisher" type="robot_state_publisher" name="robot_state_publisher"/>
+</launch>
