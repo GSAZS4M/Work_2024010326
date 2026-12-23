@@ -1,0 +1,6 @@
+frame: map
+points:
+- name: inspection_point_1
+  x: 4.0
+  y: 2.5
+  yaw: 36.86989764584402
